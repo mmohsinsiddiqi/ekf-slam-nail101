@@ -1,0 +1,27 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "nail101"
+version = "1.2.1"
+authors = [
+  { name="Marta Vomlelova", email="marta@ktiml.mff.cuni.cz" },
+]
+description = "NAIL101 Demo Environment"
+readme = "README.md"
+requires-python = ">=3.8"
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+]
+
+[tool.pytest.ini_options]
+addopts = [
+    "--import-mode=importlib",
+]
+
+[project.urls]
+Homepage = "https://gitlab.mff.cuni.cz/martav/nail101"
+Issues = "https://gitlab.mff.cuni.cz/martav/nail101/-/issues"

@@ -1,0 +1,13 @@
+.vs
+.pytest_cache
+__pycache__
+trash
+
+
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ipynb_checkpoints/
+*.egg-info/
+.vscode/
