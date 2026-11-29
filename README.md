@@ -246,16 +246,13 @@ Simulation and experimental results are stored in the `results/` directory. Gene
 
 **Course:** Probabilistic Robotics (NAIL101)
 
-**University:** Charles University
-
-**Faculty:** Faculty of Mathematics and Physics
+**University:** Charles University MFF
 
 **Student:** Muhammad Mohsin Siddiqi
 
-**Year:** 2026
 
 ## Acknowledgments
 
-This project uses the NAIL101 simulation environment and EKF-SLAM lecture materials provided by Marta Vomlelová as part of the Probabilistic Robotics course at Charles University.
+This project uses the NAIL101 simulation environment and EKF-SLAM lecture materials provided by **Marta Vomlelová** as part of the Probabilistic Robotics course at Charles University.
 
-Parking data provided by David Obdržálek.
+Parking data provided by **David Obdržálek.**
