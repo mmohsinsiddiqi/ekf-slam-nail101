@@ -11,3 +11,15 @@ __pycache__/
 .ipynb_checkpoints/
 *.egg-info/
 .vscode/
+
+# Backup and draft files
+Raw.docx
+index_backup.html
+
+# Python environment and cache
+.venv/
+__pycache__/
+*.pyc
+
+# Jupyter checkpoints
+.ipynb_checkpoints/

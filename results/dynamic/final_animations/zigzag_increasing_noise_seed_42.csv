@@ -1,0 +1,34 @@
+step,trajectory,scenario,seed,noise_level,method,localization_error,odometry_error,mapping_rmse,confirmed_landmarks,tentative_landmarks,accepted,adapted,rejected
+0,zigzag,increasing_noise,42,normal,Standard EKF-SLAM,0.0,0.0,95.462576099826,3,0,0,0,0
+0,zigzag,increasing_noise,42,normal,Adaptive EKF-SLAM,0.0,0.0,95.462576099826,3,0,0,0,0
+0,zigzag,increasing_noise,42,normal,Robust Adaptive EKF-SLAM,0.0,0.0,,0,3,0,0,0
+1,zigzag,increasing_noise,42,normal,Standard EKF-SLAM,1.006799816944064,1.0192688226237803,80.68260856951511,4,0,2,0,0
+1,zigzag,increasing_noise,42,normal,Adaptive EKF-SLAM,1.006799816944064,1.0192688226237803,80.68260856951511,4,0,2,0,0
+1,zigzag,increasing_noise,42,normal,Robust Adaptive EKF-SLAM,1.0192688226237803,1.0192688226237803,,0,4,0,0,0
+2,zigzag,increasing_noise,42,normal,Standard EKF-SLAM,1.7232767588270235,1.734191454870274,39.91325974286371,4,0,5,0,0
+2,zigzag,increasing_noise,42,normal,Adaptive EKF-SLAM,1.7232767588270235,1.734191454870274,39.91325974286371,4,0,5,0,0
+2,zigzag,increasing_noise,42,normal,Robust Adaptive EKF-SLAM,1.734191454870274,1.734191454870274,,0,4,0,0,0
+3,zigzag,increasing_noise,42,normal,Standard EKF-SLAM,2.3415169685635857,2.4584046310235412,52.49130108097863,6,0,8,0,0
+3,zigzag,increasing_noise,42,normal,Adaptive EKF-SLAM,2.3415169685635857,2.4584046310235412,52.49130108097863,6,0,8,0,0
+3,zigzag,increasing_noise,42,normal,Robust Adaptive EKF-SLAM,2.4584046310235412,2.4584046310235412,,0,6,0,0,0
+4,zigzag,increasing_noise,42,low,Standard EKF-SLAM,3.6869051125693324,4.028414239265782,44.987125472089865,6,0,14,0,0
+4,zigzag,increasing_noise,42,low,Adaptive EKF-SLAM,3.70223652721174,4.028414239265782,45.44080391656036,6,0,13,1,0
+4,zigzag,increasing_noise,42,low,Robust Adaptive EKF-SLAM,4.028414239265782,4.028414239265782,29.043993934666883,2,4,0,0,0
+5,zigzag,increasing_noise,42,low,Standard EKF-SLAM,3.3435166371924154,3.632959975299653,32.17781648149059,6,0,17,0,0
+5,zigzag,increasing_noise,42,low,Adaptive EKF-SLAM,3.35745725198137,3.632959975299653,32.80901186611248,6,0,16,1,0
+5,zigzag,increasing_noise,42,low,Robust Adaptive EKF-SLAM,3.6372853574249038,3.632959975299653,63.223339391338484,3,3,1,0,0
+6,zigzag,increasing_noise,42,medium,Standard EKF-SLAM,4.665482909302799,5.242659609112327,25.61263832438301,6,0,21,0,0
+6,zigzag,increasing_noise,42,medium,Adaptive EKF-SLAM,4.714966215638185,5.242659609112327,25.18027360379645,6,0,19,2,0
+6,zigzag,increasing_noise,42,medium,Robust Adaptive EKF-SLAM,5.24932212763768,5.242659609112327,95.71986289107525,5,1,2,0,0
+7,zigzag,increasing_noise,42,medium,Standard EKF-SLAM,5.389280263414397,6.43014484713869,34.470167370610056,6,0,26,0,0
+7,zigzag,increasing_noise,42,medium,Adaptive EKF-SLAM,5.711228426481402,6.43014484713869,16.719949037699088,6,0,23,2,1
+7,zigzag,increasing_noise,42,medium,Robust Adaptive EKF-SLAM,6.306266025864685,6.43014484713869,114.1358529291846,6,0,6,0,0
+8,zigzag,increasing_noise,42,medium,Standard EKF-SLAM,5.445673614642919,6.5030276129142335,55.88336026191477,6,0,31,0,0
+8,zigzag,increasing_noise,42,medium,Adaptive EKF-SLAM,5.8585170142241605,6.5030276129142335,20.306038751136818,6,0,27,2,2
+8,zigzag,increasing_noise,42,medium,Robust Adaptive EKF-SLAM,6.423983294873699,6.5030276129142335,113.59026094274576,6,0,10,0,1
+9,zigzag,increasing_noise,42,high,Standard EKF-SLAM,6.400749600918673,7.913941625789777,57.29003855242014,6,0,36,0,0
+9,zigzag,increasing_noise,42,high,Adaptive EKF-SLAM,7.338542993956779,7.913941625789777,22.58173336991565,6,0,28,2,6
+9,zigzag,increasing_noise,42,high,Robust Adaptive EKF-SLAM,7.967870383557629,7.913941625789777,115.05342950707235,6,0,11,2,3
+10,zigzag,increasing_noise,42,high,Standard EKF-SLAM,6.840452040245689,8.031146815169,56.529006262532405,6,0,39,0,0
+10,zigzag,increasing_noise,42,high,Adaptive EKF-SLAM,7.667307778934848,8.031146815169,22.267014513626677,6,0,30,2,7
+10,zigzag,increasing_noise,42,high,Robust Adaptive EKF-SLAM,8.183862476444714,8.031146815169,115.23542084896783,6,0,13,3,3

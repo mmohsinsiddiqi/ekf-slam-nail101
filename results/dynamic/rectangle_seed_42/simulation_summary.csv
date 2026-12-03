@@ -1,0 +1,2 @@
+trajectory,seed,completed_movements,last_noise_level,selected_noise_level,range_variance,bearing_variance,odometry_rmse,ekf_rmse,mapping_rmse,final_error,rmse_improvement_percent,landmarks,accepted,adapted,rejected,rejection_rate,injected_outliers,mean_processing_time_ms
+rectangle,42,28,high,high,4096.0,0.01,9.543172326476677,9.51340913151,11.840931968042124,11.218647021270758,0.3118794667901076,6,66,10,18,19.148936170212767,18,0.6247178576554039

@@ -1,0 +1,2023 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+      content="width=device-width, initial-scale=1.0">
+
+<title>Robust Adaptive EKF-SLAM | Robotics Project</title>
+
+<style>
+
+:root {
+    --primary: #2563eb;
+    --dark: #0f172a;
+    --green: #15803d;
+    --background: #f1f5f9;
+    --text: #334155;
+    --border: #dbe3ec;
+}
+
+* {
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background: var(--background);
+    color: var(--text);
+    line-height: 1.7;
+}
+
+nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--dark);
+    padding: 18px;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 24px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+nav a:hover {
+    color: #93c5fd;
+}
+
+header {
+    background: linear-gradient(
+        135deg, #0f172a, #1e3a8a
+    );
+    color: white;
+    text-align: center;
+    padding: 85px 20px;
+}
+
+header h1 {
+    font-size: clamp(36px, 6vw, 58px);
+    margin: 15px 0;
+}
+
+header p {
+    color: #dbeafe;
+    max-width: 900px;
+    margin: 15px auto;
+}
+
+.eyebrow {
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    font-size: 13px;
+}
+
+.container {
+    max-width: 1350px;
+    padding: 30px 20px;
+    margin: auto;
+}
+
+section {
+    margin: 50px 0;
+    scroll-margin-top: 110px;
+}
+
+h2 {
+    color: var(--dark);
+    border-bottom: 3px solid var(--primary);
+    padding-bottom: 10px;
+    font-size: 30px;
+}
+
+h3 {
+    color: var(--dark);
+    margin-top: 0;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fit, minmax(280px, 1fr));
+    gap: 24px;
+}
+
+.video-grid {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fit, minmax(340px, 1fr));
+    gap: 24px;
+}
+
+.card {
+    padding: 24px;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+}
+
+.metric {
+    text-align: center;
+}
+
+.metric strong {
+    display: block;
+    font-size: 36px;
+    color: var(--primary);
+}
+
+.metric p {
+    margin: 5px;
+}
+
+.button {
+    display: inline-block;
+    background: var(--primary);
+    color: white;
+    padding: 12px 20px;
+    border-radius: 6px;
+    border: none;
+    text-decoration: none;
+    cursor: pointer;
+    margin: 6px 3px;
+}
+
+.button:hover {
+    background: #1d4ed8;
+}
+
+video {
+    width: 100%;
+    border-radius: 8px;
+    background: #0f172a;
+}
+
+img {
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+}
+
+.equation {
+    padding: 18px;
+    margin: 15px 0;
+    border-left: 4px solid var(--primary);
+    background: #f8fafc;
+    font-family: Cambria, Georgia, serif;
+    font-size: 19px;
+    text-align: center;
+    overflow-x: auto;
+}
+
+.pipeline {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 25px 0;
+}
+
+.pipeline-step {
+    flex: 1;
+    min-width: 135px;
+    background: #eff6ff;
+    border: 1px solid #bfdbfe;
+    padding: 15px;
+    border-radius: 8px;
+    text-align: center;
+}
+
+.pipeline-step strong {
+    display: block;
+    color: var(--primary);
+}
+
+.table-wrapper {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th, td {
+    border: 1px solid var(--border);
+    padding: 13px;
+    text-align: center;
+}
+
+th {
+    color: white;
+    background: var(--dark);
+}
+
+tr:nth-child(even) {
+    background: #f8fafc;
+}
+
+.best {
+    color: var(--green);
+    font-weight: bold;
+}
+
+.standard {
+    border-top: 5px solid firebrick;
+}
+
+.adaptive {
+    border-top: 5px solid royalblue;
+}
+
+.robust {
+    border-top: 5px solid seagreen;
+}
+
+.note {
+    margin: 20px 0;
+    background: #eff6ff;
+    padding: 18px;
+    border-left: 4px solid var(--primary);
+}
+
+pre {
+    background: var(--dark);
+    color: #e2e8f0;
+    padding: 20px;
+    border-radius: 8px;
+    overflow-x: auto;
+}
+
+select {
+    padding: 10px 15px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: white;
+    font-size: 15px;
+}
+
+.controls {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+footer {
+    background: var(--dark);
+    color: white;
+    padding: 40px 20px;
+    text-align: center;
+}
+
+footer a {
+    color: #93c5fd;
+}
+
+@media (max-width: 600px) {
+
+    nav {
+        gap: 12px;
+    }
+
+    header {
+        padding: 45px 15px;
+    }
+
+    .video-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .card {
+        padding: 15px;
+    }
+
+    th, td {
+        padding: 8px;
+        font-size: 13px;
+    }
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+
+<nav>
+
+    <a href="#overview">Overview</a>
+    <a href="#algorithms">Algorithms</a>
+    <a href="#methodology">Methodology</a>
+    <a href="#demonstrations">Demonstrations</a>
+    <a href="#simulator">Simulator</a>
+    <a href="#results">Results</a>
+    <a href="#implementation">Implementation</a>
+
+</nav>
+
+
+<!-- HEADER -->
+
+<header>
+
+    <p class="eyebrow">
+        Charles University |
+        Faculty of Mathematics and Physics
+    </p>
+
+    <h1>Robust Adaptive EKF-SLAM</h1>
+
+    <p style="font-size:23px">
+        Dynamic Robot Localization and Mapping
+        Under Changing Sensor Noise
+    </p>
+
+    <p>
+        Probabilistic Robotics — NAIL101
+    </p>
+
+    <p>
+        Muhammad Mohsin Siddiqi
+    </p>
+
+    <a class="button" href="#demonstrations">
+        Watch Simulations
+    </a>
+
+    <a class="button" href="#results">
+        Experimental Results
+    </a>
+
+    <a class="button"
+       href="https://github.com/mmohsinsiddiqi/ekf-slam-nail101"
+       target="_blank"
+       rel="noopener noreferrer">
+        GitHub Repository
+    </a>
+
+</header>
+
+
+<main class="container">
+
+
+<!-- PROJECT STATISTICS -->
+
+<section>
+
+    <div class="grid">
+
+        <div class="card metric">
+            <strong>200</strong>
+            Independent paired test scenarios
+        </div>
+
+        <div class="card metric">
+            <strong>600</strong>
+            EKF algorithm evaluations
+        </div>
+
+        <div class="card metric">
+            <strong>48.60%</strong>
+            Robust localization RMSE reduction
+            compared with Standard EKF
+        </div>
+
+        <div class="card metric">
+            <strong>56.26%</strong>
+            Robust mapping RMSE reduction
+            compared with Adaptive EKF
+        </div>
+
+    </div>
+
+    <p>
+        Mapping improvement is calculated using
+        discovered landmarks and must be interpreted
+        alongside landmark coverage.
+    </p>
+
+</section>
+
+
+<!-- PROJECT OVERVIEW -->
+
+<section id="overview">
+
+    <h2>Project Overview</h2>
+
+    <div class="card">
+
+        <p>
+            Simultaneous Localization and Mapping
+            (SLAM) is a fundamental problem in
+            autonomous robotics. A robot must
+            estimate its own position while
+            constructing a map of an initially
+            unknown environment.
+        </p>
+
+        <p>
+            This project implements an Extended
+            Kalman Filter SLAM system using the
+            NAIL101 probabilistic robotics
+            simulation environment.
+        </p>
+
+        <p>
+            The implementation investigates the
+            effect of dynamically changing sensor
+            noise on robot localization and
+            landmark mapping.
+        </p>
+
+        <p>
+            Two extensions are introduced:
+            adaptive measurement covariance
+            with statistical outlier rejection,
+            and robust landmark initialization
+            using multiple consistent observations.
+        </p>
+
+        <h3>Project Objectives</h3>
+
+        <ul>
+
+            <li>
+                Implement EKF-based localization
+                and landmark mapping.
+            </li>
+
+            <li>
+                Support multiple robot trajectories.
+            </li>
+
+            <li>
+                Adapt measurement uncertainty
+                dynamically.
+            </li>
+
+            <li>
+                Reject highly inconsistent
+                sensor observations.
+            </li>
+
+            <li>
+                Prevent premature landmark
+                initialization.
+            </li>
+
+            <li>
+                Update the estimated map
+                during every simulation cycle.
+            </li>
+
+            <li>
+                Provide interactive sensor and
+                filter parameter controls.
+            </li>
+
+            <li>
+                Evaluate performance under
+                changing sensor noise.
+            </li>
+
+        </ul>
+
+    </div>
+
+</section>
+
+
+<!-- ALGORITHM DESCRIPTIONS -->
+
+<section id="algorithms">
+
+    <h2>Implemented Algorithms</h2>
+
+    <div class="grid">
+
+        <div class="card standard">
+
+            <h3>Standard EKF-SLAM</h3>
+
+            <p>
+                Conventional Extended Kalman
+                Filter SLAM using fixed
+                measurement covariance.
+            </p>
+
+            <ul>
+
+                <li>Motion prediction</li>
+                <li>Landmark initialization</li>
+                <li>Measurement correction</li>
+                <li>Fixed covariance</li>
+
+            </ul>
+
+        </div>
+
+        <div class="card adaptive">
+
+            <h3>Adaptive EKF-SLAM</h3>
+
+            <p>
+                Extends standard EKF-SLAM
+                by evaluating the statistical
+                consistency of repeat
+                landmark observations.
+            </p>
+
+            <ul>
+
+                <li>Innovation evaluation</li>
+                <li>Adaptive measurement covariance</li>
+                <li>Chi-square consistency testing</li>
+                <li>Outlier rejection</li>
+
+            </ul>
+
+        </div>
+
+        <div class="card robust">
+
+            <h3>Robust Adaptive EKF-SLAM</h3>
+
+            <p>
+                Extends adaptive EKF-SLAM
+                with tentative landmark tracking
+                and multiple-observation
+                initialization.
+            </p>
+
+            <ul>
+
+                <li>Tentative landmarks</li>
+                <li>Spatial consistency checking</li>
+                <li>Multiple-observation confirmation</li>
+                <li>Adaptive measurement correction</li>
+
+            </ul>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- METHODOLOGY -->
+
+<section id="methodology">
+
+    <h2>Mathematical Methodology</h2>
+
+    <div class="card">
+
+        <h3>Robust Adaptive EKF-SLAM Pipeline</h3>
+
+        <div class="pipeline">
+
+            <div class="pipeline-step">
+                <strong>01</strong>
+                Motion Prediction
+            </div>
+
+            <div class="pipeline-step">
+                <strong>02</strong>
+                Sensor Observation
+            </div>
+
+            <div class="pipeline-step">
+                <strong>03</strong>
+                Landmark Confirmation
+            </div>
+
+            <div class="pipeline-step">
+                <strong>04</strong>
+                Innovation Evaluation
+            </div>
+
+            <div class="pipeline-step">
+                <strong>05</strong>
+                Adaptive Correction
+            </div>
+
+            <div class="pipeline-step">
+                <strong>06</strong>
+                Map Update
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="grid" style="margin-top:24px">
+
+        <div class="card">
+
+            <h3>Joint State Representation</h3>
+
+            <div class="equation">
+
+                &mu; = [x, y, &theta;,
+                m<sub>1x</sub>,
+                m<sub>1y</sub>,
+                s<sub>1</sub>, ...]
+
+            </div>
+
+            <p>
+                The state includes the robot pose
+                and the position and signature
+                of every landmark.
+            </p>
+
+            <p>
+                State dimension: 3 + 3N.
+                For six landmarks, the state
+                dimension is 21.
+            </p>
+
+        </div>
+
+        <div class="card">
+
+            <h3>Motion Prediction</h3>
+
+            <div class="equation">
+                &mu;<sup>−</sup> = A&mu; + Bu
+            </div>
+
+            <div class="equation">
+
+                &Sigma;<sup>−</sup> =
+                G&Sigma;G<sup>T</sup> + R
+
+            </div>
+
+            <p>
+                Predicts the robot pose and
+                propagates state uncertainty.
+                Landmark means remain unchanged
+                during motion prediction.
+            </p>
+
+        </div>
+
+        <div class="card">
+
+            <h3>Measurement Innovation</h3>
+
+            <div class="equation">
+
+                e = z − h(&mu;<sup>−</sup>)
+
+            </div>
+
+            <div class="equation">
+
+                S = H&Sigma;<sup>−</sup>
+                H<sup>T</sup> + Q
+
+            </div>
+
+            <p>
+                The innovation represents the
+                difference between the observed
+                and predicted measurements.
+            </p>
+
+        </div>
+
+        <div class="card">
+
+            <h3>Normalized Innovation Squared</h3>
+
+            <div class="equation">
+
+                NIS =
+                e<sub>g</sub><sup>T</sup>
+                S<sub>g</sub><sup>−1</sup>
+                e<sub>g</sub>
+
+            </div>
+
+            <p>
+                Statistical gating uses range
+                and bearing components with
+                two degrees of freedom.
+            </p>
+
+        </div>
+
+        <div class="card">
+
+            <h3>Kalman Gain</h3>
+
+            <div class="equation">
+
+                K = &Sigma;<sup>−</sup>
+                H<sup>T</sup>S<sup>−1</sup>
+
+            </div>
+
+            <p>
+                The Kalman gain determines
+                the influence of the sensor
+                observation on the predicted
+                state.
+            </p>
+
+        </div>
+
+        <div class="card">
+
+            <h3>State and Covariance Correction</h3>
+
+            <div class="equation">
+
+                &mu; = &mu;<sup>−</sup> + Ke
+
+            </div>
+
+            <div class="equation">
+
+                &Sigma; =
+                (I − KH)&Sigma;<sup>−</sup>
+                (I − KH)<sup>T</sup>
+                + KQK<sup>T</sup>
+
+            </div>
+
+            <p>
+                The Joseph covariance update
+                improves numerical stability.
+                Adaptive updates use the
+                effective measurement covariance.
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <!-- ADAPTIVE MEASUREMENT DECISIONS -->
+
+    <div class="card" style="margin-top:24px">
+
+        <h3>Adaptive Measurement Decisions</h3>
+
+        <div class="table-wrapper">
+
+            <table>
+
+                <tr>
+                    <th>NIS</th>
+                    <th>Observation condition</th>
+                    <th>Decision</th>
+                </tr>
+
+                <tr>
+                    <td>&le; 5.991</td>
+                    <td>Consistent</td>
+                    <td>Accept</td>
+                </tr>
+
+                <tr>
+                    <td>5.991 &lt; NIS &le; 13.816</td>
+                    <td>Moderately inconsistent</td>
+                    <td>Increase measurement covariance</td>
+                </tr>
+
+                <tr>
+                    <td>&gt; 13.816</td>
+                    <td>Highly inconsistent</td>
+                    <td>Reject</td>
+                </tr>
+
+            </table>
+
+        </div>
+
+        <p>
+            The acceptance and rejection
+            thresholds correspond to
+            chi-square quantiles of
+            95% and 99.9%.
+        </p>
+
+        <div class="equation">
+
+            &alpha; = min(10, NIS / 5.991)
+
+        </div>
+
+        <p>
+            For moderately inconsistent
+            observations, the range and bearing
+            measurement covariance is increased
+            by the scaling factor.
+        </p>
+
+    </div>
+
+
+    <!-- ROBUST LANDMARK INITIALIZATION -->
+
+    <div class="card" style="margin-top:24px">
+
+        <h3>Robust Landmark Initialization</h3>
+
+        <p>
+            New landmarks are initially stored
+            as tentative candidates. Observations
+            are transformed into global coordinates
+            using the estimated robot pose.
+        </p>
+
+        <div class="equation">
+
+            m<sub>x</sub> =
+            x + r cos(&theta; + &phi;)
+
+        </div>
+
+        <div class="equation">
+
+            m<sub>y</sub> =
+            y + r sin(&theta; + &phi;)
+
+        </div>
+
+        <p>
+            A spatial consensus check identifies
+            groups of consistent observations.
+            A landmark is confirmed only when
+            enough consistent observations have
+            been collected across separate cycles.
+        </p>
+
+        <div class="table-wrapper">
+
+            <table>
+
+                <tr>
+                    <th>Parameter</th>
+                    <th>Experimental value</th>
+                </tr>
+
+                <tr>
+                    <td>Minimum consistent observations</td>
+                    <td>3</td>
+                </tr>
+
+                <tr>
+                    <td>Consistency radius</td>
+                    <td>100 units</td>
+                </tr>
+
+                <tr>
+                    <td>Maximum stored observations</td>
+                    <td>10</td>
+                </tr>
+
+            </table>
+
+        </div>
+
+        <p>
+            Once confirmed, the current consistent
+            measurement initializes the landmark
+            using the existing EKF initialization
+            procedure.
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- FINAL ANIMATIONS -->
+
+<section id="demonstrations">
+
+    <h2>Comparative Simulation Demonstrations</h2>
+
+    <p>
+        All three EKF-SLAM algorithms receive
+        identical robot movement commands
+        and sensor observations within each
+        comparative animation.
+    </p>
+
+    <div class="controls">
+
+        <button class="button" onclick="playAll()">
+            Play All
+        </button>
+
+        <button class="button" onclick="pauseAll()">
+            Pause All
+        </button>
+
+        <label for="speed">Playback speed:</label>
+
+        <select id="speed" onchange="changeSpeed()">
+
+            <option value="0.5">0.5x</option>
+            <option value="1" selected>1x</option>
+            <option value="1.5">1.5x</option>
+            <option value="2">2x</option>
+
+        </select>
+
+    </div>
+
+    <div class="video-grid"
+         id="trajectoryVideos">
+
+    </div>
+
+    <h2 style="margin-top:45px">
+        Changing Noise Scenarios
+    </h2>
+
+    <div class="video-grid"
+         id="scenarioVideos">
+
+    </div>
+
+</section>
+
+
+<!-- FINAL INTERACTIVE SIMULATOR -->
+
+<section id="simulator">
+
+    <h2>Final Interactive Simulator</h2>
+
+    <div class="card">
+
+        <p>
+            The final Python simulator provides
+            an interactive visualization dashboard
+            and an independent sensor and EKF
+            parameter control window.
+        </p>
+
+        <div class="grid">
+
+            <div>
+
+                <h3>Simulation Controls</h3>
+
+                <ul>
+                    <li>Three EKF-SLAM algorithms</li>
+                    <li>Four robot trajectories</li>
+                    <li>Four sensor noise presets</li>
+                    <li>Start, Pause, Step and Reset</li>
+                    <li>Adjustable simulation speed</li>
+                    <li>Result export</li>
+                    <li>Live trajectory switching</li>
+                </ul>
+
+            </div>
+
+            <div>
+
+                <h3>Adjustable Parameters</h3>
+
+                <ul>
+                    <li>Original sensor probabilities</li>
+                    <li>Sensor standard deviation</li>
+                    <li>Maximum sensor range</li>
+                    <li>Synthetic outlier probability</li>
+                    <li>EKF measurement covariance</li>
+                    <li>Acceptance and rejection thresholds</li>
+                    <li>Landmark confirmation criteria</li>
+                </ul>
+
+            </div>
+
+        </div>
+
+        <h3>Original Sensor Mixture</h3>
+
+        <div class="equation">
+
+            z<sub>hit</sub> +
+            z<sub>short</sub> +
+            z<sub>max</sub> +
+            z<sub>rand</sub> = 1
+
+        </div>
+
+        <p>
+            The simulator automatically normalizes
+            the sensor mixture probabilities when
+            an individual probability changes.
+        </p>
+
+        <h3>Launch the Simulator</h3>
+
+        <pre>python final_interactive_slam.py</pre>
+
+        <p>
+            The website displays exported
+            demonstrations. Live EKF calculations
+            and adjustable simulation controls
+            operate in the local Python application.
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- EXPERIMENTAL EVALUATION -->
+
+<section id="results">
+
+    <h2>Final Independent Experimental Evaluation</h2>
+
+    <div class="card">
+
+        <h3>Experimental Configuration</h3>
+
+        <div class="table-wrapper">
+
+            <table>
+
+                <tr>
+                    <th>Parameter</th>
+                    <th>Value</th>
+                </tr>
+
+                <tr>
+                    <td>Trajectories</td>
+                    <td>Rectangle, Circle, Zigzag, Random</td>
+                </tr>
+
+                <tr>
+                    <td>Noise scenarios</td>
+                    <td>5</td>
+                </tr>
+
+                <tr>
+                    <td>Independent test seeds</td>
+                    <td>301–310</td>
+                </tr>
+
+                <tr>
+                    <td>Paired scenarios</td>
+                    <td>200</td>
+                </tr>
+
+                <tr>
+                    <td>EKF evaluations</td>
+                    <td>600</td>
+                </tr>
+
+                <tr>
+                    <td>Range variance</td>
+                    <td>4096</td>
+                </tr>
+
+                <tr>
+                    <td>Bearing variance</td>
+                    <td>0.01</td>
+                </tr>
+
+                <tr>
+                    <td>Signature variance</td>
+                    <td>0.001</td>
+                </tr>
+
+            </table>
+
+        </div>
+
+    </div>
+
+
+    <!-- AGGREGATE RESULTS -->
+
+    <div class="card" style="margin-top:24px">
+
+        <h3>Aggregate Performance</h3>
+
+        <div class="table-wrapper">
+
+            <table>
+
+                <tr>
+                    <th>Metric</th>
+                    <th>Standard EKF</th>
+                    <th>Adaptive EKF</th>
+                    <th>Robust Adaptive EKF</th>
+                </tr>
+
+                <tr>
+                    <td>Localization RMSE</td>
+                    <td>8.8317</td>
+                    <td class="best">4.5281</td>
+                    <td>4.5397</td>
+                </tr>
+
+                <tr>
+                    <td>Localization SD</td>
+                    <td>12.7224</td>
+                    <td>2.5016</td>
+                    <td class="best">2.1579</td>
+                </tr>
+
+                <tr>
+                    <td>Mapping RMSE</td>
+                    <td>48.5147</td>
+                    <td>92.1246</td>
+                    <td class="best">40.2977</td>
+                </tr>
+
+                <tr>
+                    <td>Final position error</td>
+                    <td>13.7380</td>
+                    <td>6.7093</td>
+                    <td class="best">6.5759</td>
+                </tr>
+
+                <tr>
+                    <td>Landmark coverage</td>
+                    <td class="best">97.92%</td>
+                    <td class="best">97.92%</td>
+                    <td>93.33%</td>
+                </tr>
+
+                <tr>
+                    <td>Complete maps</td>
+                    <td>175/200</td>
+                    <td>175/200</td>
+                    <td>150/200</td>
+                </tr>
+
+                <tr>
+                    <td>Processing time</td>
+                    <td class="best">0.3453 ms</td>
+                    <td>0.6610 ms</td>
+                    <td>0.5730 ms</td>
+                </tr>
+
+            </table>
+
+        </div>
+
+        <p>
+            Odometry-only aggregate
+            localization RMSE: 4.4850.
+        </p>
+
+    </div>
+
+
+    <!-- LOCALIZATION RESULTS -->
+
+    <div class="card" style="margin-top:24px">
+
+        <h3>Localization RMSE by Noise Scenario</h3>
+
+        <div class="table-wrapper">
+
+            <table>
+
+                <tr>
+                    <th>Scenario</th>
+                    <th>Odometry</th>
+                    <th>Standard</th>
+                    <th>Adaptive</th>
+                    <th>Robust Adaptive</th>
+                </tr>
+
+                <tr>
+                    <td>Normal</td>
+                    <td>4.4850</td>
+                    <td class="best">3.8983</td>
+                    <td>3.9062</td>
+                    <td>4.0925</td>
+                </tr>
+
+                <tr>
+                    <td>High</td>
+                    <td class="best">4.4850</td>
+                    <td>15.8365</td>
+                    <td>4.9248</td>
+                    <td>4.8271</td>
+                </tr>
+
+                <tr>
+                    <td>Increasing</td>
+                    <td>4.4850</td>
+                    <td>4.8960</td>
+                    <td class="best">4.0341</td>
+                    <td>4.1929</td>
+                </tr>
+
+                <tr>
+                    <td>Decreasing</td>
+                    <td class="best">4.4850</td>
+                    <td>14.3986</td>
+                    <td>5.6197</td>
+                    <td>5.3210</td>
+                </tr>
+
+                <tr>
+                    <td>Sudden changes</td>
+                    <td>4.4850</td>
+                    <td>5.1291</td>
+                    <td class="best">4.1555</td>
+                    <td>4.2649</td>
+                </tr>
+
+            </table>
+
+        </div>
+
+    </div>
+
+
+    <!-- MAPPING RESULTS -->
+
+    <div class="card" style="margin-top:24px">
+
+        <h3>Landmark Mapping RMSE</h3>
+
+        <div class="table-wrapper">
+
+            <table>
+
+                <tr>
+                    <th>Scenario</th>
+                    <th>Standard</th>
+                    <th>Adaptive</th>
+                    <th>Robust Adaptive</th>
+                </tr>
+
+                <tr>
+                    <td>Normal</td>
+                    <td class="best">14.8880</td>
+                    <td>14.9602</td>
+                    <td>16.6349</td>
+                </tr>
+
+                <tr>
+                    <td>High</td>
+                    <td class="best">82.7859</td>
+                    <td>194.2282</td>
+                    <td>88.9360</td>
+                </tr>
+
+                <tr>
+                    <td>Increasing</td>
+                    <td>36.3688</td>
+                    <td>27.6688</td>
+                    <td class="best">26.7325</td>
+                </tr>
+
+                <tr>
+                    <td>Decreasing</td>
+                    <td>69.9798</td>
+                    <td>195.1767</td>
+                    <td class="best">41.5697</td>
+                </tr>
+
+                <tr>
+                    <td>Sudden changes</td>
+                    <td>38.5508</td>
+                    <td>28.5893</td>
+                    <td class="best">27.6155</td>
+                </tr>
+
+            </table>
+
+        </div>
+
+    </div>
+
+
+    <!-- PAIRED COMPARISONS -->
+
+    <div class="card" style="margin-top:24px">
+
+        <h3>Paired Complete-Map Comparison</h3>
+
+        <p>
+            Mapping performance was additionally
+            compared on scenarios where both
+            adaptive algorithms discovered
+            all six landmarks.
+        </p>
+
+        <div class="table-wrapper">
+
+            <table>
+
+                <tr>
+                    <th>Noise scenario</th>
+                    <th>Robust wins vs Adaptive</th>
+                </tr>
+
+                <tr>
+                    <td>Normal</td>
+                    <td>10/34</td>
+                </tr>
+
+                <tr>
+                    <td>High</td>
+                    <td>18/22</td>
+                </tr>
+
+                <tr>
+                    <td>Increasing</td>
+                    <td>9/32</td>
+                </tr>
+
+                <tr>
+                    <td>Decreasing</td>
+                    <td class="best">29/31</td>
+                </tr>
+
+                <tr>
+                    <td>Sudden changes</td>
+                    <td>6/31</td>
+                </tr>
+
+                <tr>
+                    <td>Total</td>
+                    <td>72/150</td>
+                </tr>
+
+            </table>
+
+        </div>
+
+    </div>
+
+
+    <!-- FINAL EXPERIMENTAL GRAPHS -->
+
+    <h2 style="margin-top:45px">
+        Final Experimental Visualizations
+    </h2>
+
+    <div class="grid" id="finalGraphs"></div>
+
+
+    <!-- EARLIER EXPERIMENTAL GRAPHS -->
+
+    <h2 style="margin-top:45px">
+        Calibration and Robustness Experiments
+    </h2>
+
+    <div class="grid" id="developmentGraphs"></div>
+
+</section>
+
+
+<!-- LIMITATIONS -->
+
+<section id="limitations">
+
+    <h2>Limitations and Research Findings</h2>
+
+    <div class="card">
+
+        <ul>
+
+            <li>
+                Adaptive measurement handling
+                substantially improves localization
+                compared with standard EKF-SLAM
+                under severe noise.
+            </li>
+
+            <li>
+                Neither adaptive algorithm
+                outperformed odometry alone
+                in aggregate localization RMSE.
+            </li>
+
+            <li>
+                Robust landmark initialization
+                improves aggregate mapping
+                accuracy but reduces landmark
+                discovery coverage.
+            </li>
+
+            <li>
+                The robust method does not
+                outperform adaptive EKF-SLAM
+                in every individual experiment.
+            </li>
+
+            <li>
+                Complete-map evaluation provides
+                additional evidence beyond
+                mapping RMSE calculated from
+                discovered landmarks.
+            </li>
+
+            <li>
+                Landmark correspondence is based
+                on known sensor signatures.
+            </li>
+
+            <li>
+                Experiments use a simulated
+                environment rather than
+                a physical robot.
+            </li>
+
+            <li>
+                Independent numerical evaluation
+                uses scheduled synthetic noise.
+                Manual sensor adjustments and
+                live trajectory switching require
+                separate functional verification.
+            </li>
+
+        </ul>
+
+    </div>
+
+</section>
+
+
+<!-- IMPLEMENTATION -->
+
+<section id="implementation">
+
+    <h2>Project Implementation</h2>
+
+    <div class="card">
+
+        <h3>Technologies</h3>
+
+        <p>
+            Python, NumPy, SciPy, Pandas,
+            Matplotlib, NAIL101, Pillow,
+            FFmpeg, HTML, CSS and JavaScript.
+        </p>
+
+        <h3>Project Architecture</h3>
+
+        <pre>
+nail101-1.2.1/
+├── motion_model.py
+├── landmark_model.py
+├── measurement_model.py
+├── ekf_correction.py
+├── ekf_slam_project.py
+├── adaptive_noise.py
+├── adaptive_ekf_slam.py
+├── robust_landmark.py
+├── robust_ekf_slam.py
+├── dynamic_sensor_noise.py
+├── trajectory_generator.py
+├── dynamic_simulation.py
+├── calibrate_adaptive_noise.py
+├── compare_noise_robustness.py
+├── compare_robust_landmarks.py
+├── interactive_slam.py
+├── advanced_interactive_slam.py
+├── final_interactive_slam.py
+├── final_evaluation.py
+├── final_animation.py
+├── index.html
+├── README.md
+├── figures/
+└── results/
+        </pre>
+
+        <h3>Run the Final Interactive Simulator</h3>
+
+        <pre>
+.\.venv\Scripts\Activate.ps1
+
+python final_interactive_slam.py
+        </pre>
+
+        <h3>Reproduce the Final Experiments</h3>
+
+        <pre>
+python final_evaluation.py
+        </pre>
+
+        <h3>Generate Comparative Animations</h3>
+
+        <pre>
+python final_animation.py --trajectory rectangle --scenario increasing_noise --format both
+        </pre>
+
+        <a class="button"
+           href="results/dynamic/final_evaluation/aggregate_summary.csv">
+            Aggregate Results CSV
+        </a>
+
+        <a class="button"
+           href="results/dynamic/final_evaluation/overall_summary.csv">
+            Scenario Results CSV
+        </a>
+
+        <a class="button"
+           href="results/dynamic/final_evaluation/paired_comparison.csv">
+            Paired Comparison CSV
+        </a>
+
+        <a class="button"
+           href="https://github.com/mmohsinsiddiqi/ekf-slam-nail101"
+           target="_blank"
+           rel="noopener noreferrer">
+            Source Repository
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- CONCLUSION -->
+
+<section>
+
+    <h2>Conclusion</h2>
+
+    <div class="card">
+
+        <p>
+            This project demonstrates the
+            implementation and evaluation of
+            standard, adaptive and robust
+            adaptive EKF-SLAM under dynamically
+            changing sensor noise.
+        </p>
+
+        <p>
+            The final evaluation shows that
+            adaptive measurement covariance
+            and statistical outlier rejection
+            improve localization robustness.
+        </p>
+
+        <p>
+            Multiple-observation landmark
+            initialization reduces aggregate
+            mapping RMSE by 56.26% compared
+            with adaptive EKF-SLAM, with a
+            corresponding reduction in
+            landmark coverage.
+        </p>
+
+        <p>
+            The interactive simulator enables
+            real-time exploration of robot
+            trajectories, sensor probabilities,
+            measurement uncertainty and
+            landmark confirmation.
+        </p>
+
+        <p>
+            Future work could investigate
+            adaptive confirmation thresholds,
+            landmark reinitialization,
+            unknown data association and
+            evaluation using real robot data.
+        </p>
+
+    </div>
+
+</section>
+
+</main>
+
+
+<!-- FOOTER -->
+
+<footer>
+
+    <h3 style="color:white">
+        Robust Adaptive EKF-SLAM
+    </h3>
+
+    <p>Muhammad Mohsin Siddiqi</p>
+
+    <p>Probabilistic Robotics — NAIL101</p>
+
+    <p>
+        Faculty of Mathematics and Physics<br>
+        Charles University, Prague
+    </p>
+
+    <p>
+        Based on the NAIL101 robotics
+        simulation environment.
+    </p>
+
+    <p>
+        ChatGPT was used to assist with
+        implementation development,
+        debugging, testing, visualization
+        and documentation.
+    </p>
+
+    <a href="https://github.com/mmohsinsiddiqi/ekf-slam-nail101">
+        GitHub Repository
+    </a>
+
+</footer>
+
+
+<!-- JAVASCRIPT -->
+
+<script>
+
+// ==========================================
+// ANIMATION CONFIGURATION
+// ==========================================
+
+const animationDirectory =
+    "figures/dynamic/final_animations/";
+
+const trajectories = [
+
+    {
+        title: "Rectangular Trajectory",
+        file: "rectangle_increasing_noise_seed_42"
+    },
+
+    {
+        title: "Circular Trajectory",
+        file: "circle_increasing_noise_seed_42"
+    },
+
+    {
+        title: "Zigzag Trajectory",
+        file: "zigzag_increasing_noise_seed_42"
+    },
+
+    {
+        title: "Random Trajectory",
+        file: "random_increasing_noise_seed_42"
+    }
+
+];
+
+const scenarios = [
+
+    {
+        title: "Constant High Noise",
+        file: "rectangle_constant_high_seed_42"
+    },
+
+    {
+        title: "Decreasing Sensor Noise",
+        file: "rectangle_decreasing_noise_seed_42"
+    },
+
+    {
+        title: "Sudden Noise Changes",
+        file: "rectangle_sudden_changes_seed_42"
+    }
+
+];
+
+
+// ==========================================
+// GENERATE VIDEO CARDS
+// ==========================================
+
+function createVideoCards(elementId, items) {
+
+    const container =
+        document.getElementById(elementId);
+
+    items.forEach(item => {
+
+        const card =
+            document.createElement("article");
+
+        card.className = "card";
+
+        card.innerHTML = `
+
+            <h3>${item.title}</h3>
+
+            <video controls
+                   muted
+                   loop
+                   playsinline
+                   preload="metadata"
+                   poster="${animationDirectory}${item.file}_final.png">
+
+                <source
+                    src="${animationDirectory}${item.file}.mp4"
+                    type="video/mp4">
+
+            </video>
+
+            <p>
+
+                <a class="button"
+                   href="${animationDirectory}${item.file}.gif"
+                   target="_blank"
+                   rel="noopener">
+                    View GIF
+                </a>
+
+                <a class="button"
+                   href="${animationDirectory}${item.file}_final.png"
+                   target="_blank"
+                   rel="noopener">
+                    Final Frame
+                </a>
+
+            </p>
+
+            <p class="media-status"></p>
+
+        `;
+
+        const video = card.querySelector("video");
+
+        video.addEventListener("error", () => {
+
+            card.querySelector(
+                ".media-status"
+            ).textContent =
+                "Video unavailable. Check the exported MP4 file.";
+
+        });
+
+        container.appendChild(card);
+
+    });
+
+}
+
+
+// ==========================================
+// FINAL EXPERIMENTAL GRAPHS
+// ==========================================
+
+const finalDirectory =
+    "figures/dynamic/final_evaluation/";
+
+const finalGraphs = [
+
+    ["Localization Performance",
+     "final_localization"],
+
+    ["Landmark Mapping Performance",
+     "final_mapping"],
+
+    ["Complete Map Accuracy",
+     "final_complete_mapping"],
+
+    ["Landmark Coverage",
+     "final_landmark_coverage"],
+
+    ["Computational Performance",
+     "final_processing_time"],
+
+    ["Measurement Rejection",
+     "final_rejection_rate"],
+
+    ["Measurement Adaptation",
+     "final_adaptation_rate"],
+
+    ["Final Position Error",
+     "final_position_error"],
+
+    ["Rectangle Comparison",
+     "final_rectangle_comparison"],
+
+    ["Circle Comparison",
+     "final_circle_comparison"],
+
+    ["Zigzag Comparison",
+     "final_zigzag_comparison"],
+
+    ["Random Comparison",
+     "final_random_comparison"],
+
+    ["Increasing Noise Evolution",
+     "final_increasing_noise_evolution"],
+
+    ["Decreasing Noise Evolution",
+     "final_decreasing_noise_evolution"],
+
+    ["Sudden Noise Evolution",
+     "final_sudden_changes_evolution"]
+
+];
+
+
+// ==========================================
+// GENERATE GRAPH CARDS
+// ==========================================
+
+function addGraph(container, title, path) {
+
+    const card = document.createElement("article");
+
+    card.className = "card";
+
+    card.innerHTML = `
+
+        <h3>${title}</h3>
+
+        <a href="${path}.png"
+           target="_blank"
+           rel="noopener">
+
+            <img src="${path}.png"
+                 alt="${title}"
+                 loading="lazy">
+
+        </a>
+
+        <p class="image-status"></p>
+
+    `;
+
+    const image = card.querySelector("img");
+
+    image.addEventListener("error", () => {
+
+        image.style.display = "none";
+
+        card.querySelector(
+            ".image-status"
+        ).textContent =
+            "Graph unavailable. Check the generated PNG file.";
+
+    });
+
+    container.appendChild(card);
+
+}
+
+
+// ==========================================
+// DISPLAY FINAL GRAPHS
+// ==========================================
+
+const finalContainer =
+    document.getElementById("finalGraphs");
+
+finalGraphs.forEach(item => {
+
+    addGraph(
+        finalContainer,
+        item[0],
+        finalDirectory + item[1]
+    );
+
+});
+
+
+// ==========================================
+// DEVELOPMENT EXPERIMENTS
+// ==========================================
+
+const developmentGraphs = [
+
+    [
+        "Measurement Covariance Calibration",
+        "calibration/adaptive_calibration_rmse"
+    ],
+
+    [
+        "Calibrated Mapping Accuracy",
+        "calibration/adaptive_mapping_accuracy"
+    ],
+
+    [
+        "Noise Robustness: Localization",
+        "comparative_robustness/overall_localization_robustness"
+    ],
+
+    [
+        "Noise Robustness: Mapping",
+        "comparative_robustness/overall_mapping_robustness"
+    ],
+
+    [
+        "Robust Landmark Localization",
+        "robust_landmarks/robust_localization"
+    ],
+
+    [
+        "Robust Landmark Mapping",
+        "robust_landmarks/robust_mapping"
+    ],
+
+    [
+        "Robust Landmark Coverage",
+        "robust_landmarks/robust_landmark_coverage"
+    ],
+
+    [
+        "Robust Measurement Rejection",
+        "robust_landmarks/robust_rejection_rate"
+    ]
+
+];
+
+const developmentContainer =
+    document.getElementById("developmentGraphs");
+
+developmentGraphs.forEach(item => {
+
+    addGraph(
+        developmentContainer,
+        item[0],
+        "figures/dynamic/" + item[1]
+    );
+
+});
+
+
+// ==========================================
+// VIDEO PLAYBACK CONTROLS
+// ==========================================
+
+function playAll() {
+
+    document.querySelectorAll("video")
+        .forEach(video => {
+
+            video.play().catch(error => {
+                console.log(error);
+            });
+
+        });
+
+}
+
+function pauseAll() {
+
+    document.querySelectorAll("video")
+        .forEach(video => {
+            video.pause();
+        });
+
+}
+
+function changeSpeed() {
+
+    const speed = Number(
+        document.getElementById("speed").value
+    );
+
+    document.querySelectorAll("video")
+        .forEach(video => {
+            video.playbackRate = speed;
+        });
+
+}
+
+
+// ==========================================
+// INITIALIZE WEBSITE
+// ==========================================
+
+createVideoCards(
+    "trajectoryVideos",
+    trajectories
+);
+
+createVideoCards(
+    "scenarioVideos",
+    scenarios
+);
+
+</script>
+
+</body>
+
+</html>

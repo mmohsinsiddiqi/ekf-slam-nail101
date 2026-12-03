@@ -1,0 +1,46 @@
+scenario,metric,baseline,candidate,paired_runs,wins,ties,mean_improvement,baseline_mean,candidate_mean
+constant_normal,localization_rmse,Standard EKF,Adaptive EKF,40,14,11,-0.007922352648929631,3.8982907644969345,3.906213117145864
+constant_normal,localization_rmse,Standard EKF,Robust Adaptive EKF,40,15,0,-0.19424330082575567,3.8982907644969345,4.09253406532269
+constant_normal,localization_rmse,Adaptive EKF,Robust Adaptive EKF,40,16,0,-0.18632094817682604,3.906213117145864,4.09253406532269
+constant_normal,complete_map_rmse,Standard EKF,Adaptive EKF,35,14,10,-0.022468203430682468,14.859810977522693,14.882279180953375
+constant_normal,complete_map_rmse,Standard EKF,Robust Adaptive EKF,34,8,0,-2.7089975627277547,14.948582656633818,17.65758021936157
+constant_normal,complete_map_rmse,Adaptive EKF,Robust Adaptive EKF,34,10,0,-2.685868529784405,14.97171168957717,17.65758021936157
+constant_normal,coverage_percent,Standard EKF,Adaptive EKF,40,0,40,0.0,97.91666666666666,97.91666666666666
+constant_normal,coverage_percent,Standard EKF,Robust Adaptive EKF,40,0,38,-0.8333333333333333,97.91666666666666,97.08333333333333
+constant_normal,coverage_percent,Adaptive EKF,Robust Adaptive EKF,40,0,38,-0.8333333333333333,97.91666666666666,97.08333333333333
+constant_high,localization_rmse,Standard EKF,Adaptive EKF,40,35,0,10.911773894719076,15.83654563919444,4.924771744475363
+constant_high,localization_rmse,Standard EKF,Robust Adaptive EKF,40,33,0,11.009444526157086,15.83654563919444,4.8271011130373545
+constant_high,localization_rmse,Adaptive EKF,Robust Adaptive EKF,40,18,0,0.09767063143800876,4.924771744475363,4.8271011130373545
+constant_high,complete_map_rmse,Standard EKF,Adaptive EKF,35,0,0,-114.5091946012171,80.88878031908153,195.39797492029862
+constant_high,complete_map_rmse,Standard EKF,Robust Adaptive EKF,22,5,0,-22.68909346383392,75.26386154166465,97.95295500549857
+constant_high,complete_map_rmse,Adaptive EKF,Robust Adaptive EKF,22,18,0,88.13251542177431,186.08547042727287,97.95295500549857
+constant_high,coverage_percent,Standard EKF,Adaptive EKF,40,0,40,0.0,97.91666666666666,97.91666666666666
+constant_high,coverage_percent,Standard EKF,Robust Adaptive EKF,40,0,22,-14.166666666666666,97.91666666666666,83.75
+constant_high,coverage_percent,Adaptive EKF,Robust Adaptive EKF,40,0,22,-14.166666666666666,97.91666666666666,83.75
+increasing_noise,localization_rmse,Standard EKF,Adaptive EKF,40,36,0,0.8618600830446186,4.895957054396007,4.034096971351389
+increasing_noise,localization_rmse,Standard EKF,Robust Adaptive EKF,40,32,0,0.7030615774620703,4.895957054396007,4.192895476933937
+increasing_noise,localization_rmse,Adaptive EKF,Robust Adaptive EKF,40,15,0,-0.1587985055825482,4.034096971351389,4.192895476933937
+increasing_noise,complete_map_rmse,Standard EKF,Adaptive EKF,35,33,0,8.582205743159658,37.36117622238238,28.778970479222718
+increasing_noise,complete_map_rmse,Standard EKF,Robust Adaptive EKF,32,24,0,6.371325907787879,34.270495909831254,27.899170002043373
+increasing_noise,complete_map_rmse,Adaptive EKF,Robust Adaptive EKF,32,9,0,0.281663182128028,28.1808331841714,27.899170002043373
+increasing_noise,coverage_percent,Standard EKF,Adaptive EKF,40,0,40,0.0,97.91666666666666,97.91666666666666
+increasing_noise,coverage_percent,Standard EKF,Robust Adaptive EKF,40,0,36,-2.083333333333333,97.91666666666666,95.83333333333333
+increasing_noise,coverage_percent,Adaptive EKF,Robust Adaptive EKF,40,0,36,-2.083333333333333,97.91666666666666,95.83333333333333
+decreasing_noise,localization_rmse,Standard EKF,Adaptive EKF,40,33,0,8.778913821690578,14.398649243668459,5.61973542197788
+decreasing_noise,localization_rmse,Standard EKF,Robust Adaptive EKF,40,28,0,9.07768953976559,14.398649243668459,5.320959703902869
+decreasing_noise,localization_rmse,Adaptive EKF,Robust Adaptive EKF,40,21,0,0.29877571807501135,5.61973542197788,5.320959703902869
+decreasing_noise,complete_map_rmse,Standard EKF,Adaptive EKF,35,1,0,-127.51349421642233,67.79697237714906,195.3104665935714
+decreasing_noise,complete_map_rmse,Standard EKF,Robust Adaptive EKF,31,21,0,23.181292299704417,65.59685381137542,42.41556151167102
+decreasing_noise,complete_map_rmse,Adaptive EKF,Robust Adaptive EKF,31,29,0,155.75987061739778,198.1754321290688,42.41556151167102
+decreasing_noise,coverage_percent,Standard EKF,Adaptive EKF,40,0,40,0.0,97.91666666666666,97.91666666666666
+decreasing_noise,coverage_percent,Standard EKF,Robust Adaptive EKF,40,0,33,-3.75,97.91666666666666,94.16666666666666
+decreasing_noise,coverage_percent,Adaptive EKF,Robust Adaptive EKF,40,0,33,-3.75,97.91666666666666,94.16666666666666
+sudden_changes,localization_rmse,Standard EKF,Adaptive EKF,40,28,0,0.9735882288476769,5.129098766490611,4.155510537642934
+sudden_changes,localization_rmse,Standard EKF,Robust Adaptive EKF,40,31,0,0.86415667894211,5.129098766490611,4.264942087548502
+sudden_changes,localization_rmse,Adaptive EKF,Robust Adaptive EKF,40,17,0,-0.10943154990556699,4.155510537642934,4.264942087548502
+sudden_changes,complete_map_rmse,Standard EKF,Adaptive EKF,35,30,0,9.72453493315637,39.53243674576247,29.8079018126061
+sudden_changes,complete_map_rmse,Standard EKF,Robust Adaptive EKF,31,26,0,8.151573019444484,36.98737680798806,28.835803788543576
+sudden_changes,complete_map_rmse,Adaptive EKF,Robust Adaptive EKF,31,6,0,-1.0460283680665867,27.789775420476992,28.835803788543576
+sudden_changes,coverage_percent,Standard EKF,Adaptive EKF,40,0,40,0.0,97.91666666666666,97.91666666666666
+sudden_changes,coverage_percent,Standard EKF,Robust Adaptive EKF,40,0,35,-2.0833333333333335,97.91666666666666,95.83333333333333
+sudden_changes,coverage_percent,Adaptive EKF,Robust Adaptive EKF,40,0,35,-2.0833333333333335,97.91666666666666,95.83333333333333

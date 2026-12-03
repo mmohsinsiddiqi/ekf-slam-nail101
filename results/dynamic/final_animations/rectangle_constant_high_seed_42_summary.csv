@@ -1,0 +1,4 @@
+method,localization_rmse,final_error,mapping_rmse,confirmed_landmarks,tentative_landmarks,accepted,adapted,rejected
+Adaptive EKF-SLAM,10.086354908147442,10.80217979162075,65.12914477974392,6,0,38,19,37
+Robust Adaptive EKF-SLAM,9.332830420628419,11.625636184317122,100.4457482447087,6,0,26,12,25
+Standard EKF-SLAM,12.67887126278584,16.159097594378988,35.705855093848,6,0,94,0,0
